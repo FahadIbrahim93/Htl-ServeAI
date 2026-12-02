@@ -2,7 +2,7 @@
 
 Target schedule for a focused small team. Estimates are not commitments.
 
-**Where we are (18 November 2026):** Phase 1 is in progress. Protected staging is available for internal testing; production is not configured and later product phases have not started.
+**Current readiness and evidence:** See [STATUS.md](STATUS.md). The first private pilot is one restaurant and one reliable QR-to-kitchen flow; billing, the AI waiter and multi-branch operations remain later work.
 
 ## Next up (priority order)
 

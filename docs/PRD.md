@@ -23,7 +23,11 @@ Guest, waiter, kitchen staff, cashier, manager, owner, and platform administrato
 7. **AI waiter:** Bangla/English menu-grounded suggestions, budget assistance, draft orders and human handoff.
 8. **Owner:** menu editing, staff access, branch analytics, subscriptions.
 
-## First release
+## First private pilot (narrower than first release)
+
+One restaurant: QR order submission and a durable kitchen queue with reconnect recovery. Payments, assisted ordering and multiple branches are excluded from the pilot. See [STATUS.md](STATUS.md) for current readiness and [IMPLEMENTATION.md](IMPLEMENTATION.md) for the gates.
+
+## Broader first release (planned)
 
 Multi-tenant foundation with one branch per restaurant, QR ordering, kitchen workflow, cash/manual payment recording, and controlled AI waiter. Online payment gateway and advanced inventory are later phases.
 
