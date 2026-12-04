@@ -1,8 +1,10 @@
-# Implementation Status
+# Implementation evidence snapshot — 18 November 2026
+
+> Historical evidence only. For current readiness, open work, and pilot scope, use [STATUS.md](STATUS.md). Keep the dated checks below as provenance, not as current sign-off.
 
 **Reviewed 18 November 2026 (`main` at `92f8b60`).** This page describes what is merged into `main`. Open pull requests (#26, #41, #30) are listed in [STATUS.md](STATUS.md) and are not counted as delivered.
 
-| Capability | Current verified state |
+| Capability | Verified state at snapshot |
 |---|---|
 | Product requirements, architecture, contributor instructions | Documented |
 | Next.js guest experience | Browser-only QR ordering and AI waiter simulation. No real orders are created |
@@ -58,7 +60,7 @@
 - `main` protection is documented as requiring `verify` and `postgres-rls-smoke`; requiring `supabase-local` and browser checks remains a release task. No second reviewer is required while there is one maintainer.
 - Protected staging is for internal testing only. Public signup still requires complete browser acceptance, abuse controls and the release gates in the deployment runbook.
 
-## Next
+## Follow-up recorded at the time
 
 1. Confirm any remaining #17 browser acceptance scenarios not covered by the merged #32, #34, #40 and #38 follow-ups.
 2. Review and complete staff invitations (#4 / #26), including trusted email delivery and abuse prevention.

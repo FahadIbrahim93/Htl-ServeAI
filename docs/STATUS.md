@@ -1,49 +1,27 @@
-# Status — 18 November 2026
+# ServeAI status
 
-Snapshot of `main` at `92f8b60`. Written from the code, git history, CI runs, GitHub alerts and live URLs on this date. For the capability-by-capability table see [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
+**Reviewed 4 December 2026.** Repository baseline: [`91c88bf`](https://github.com/FahadIbrahim93/Htl-ServeAI/commit/91c88bf24f078d5714f768f6811234a06c47a8be). **Pre-production.** The guest experience is a simulation; it does not create real orders. The historical capability and evidence record is [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
-## What is live
+## What is evidenced
 
-**Nothing is in production.** ServeAI is a pre-production foundation.
+| Capability | Evidence boundary |
+| --- | --- |
+| Guest QR/menu and AI waiter demo | Browser simulation; no persisted orders, durable kitchen tickets, or real AI waiter |
+| Owner authentication and onboarding | Owner flow and tenant-scoped dashboard merged in [#15](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/15); disposable auth and browser checks are linked in the historical record |
+| Tenant foundation | Canonical migrations and disposable isolation checks exist; these do not establish pilot sign-off |
+| Staff and kitchen | Staff invitations remain unmerged ([#26](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/26), [#41](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/41)); server order-to-kitchen flow is not implemented on the baseline |
+| Environments | Staging is for test data only. [#42](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/42) records a reported exposure involving staging access. The issue is still open, and hosted access was not re-tested during this documentation review. No separate production release is verified |
 
-- **Staging (internal testing):** https://htl-serveai-hopetheorybd-2156s-projects.vercel.app, behind Vercel login, backed by the Supabase project `htl-serveai-staging`. Owner sign-up, sign-in, onboarding and the dashboard run there with test data only.
-- **Public alias:** https://htl-serveai.vercel.app is reachable without a login and is wired to the same staging database. This contradicts the earlier docs. Details and the decision it needs are in [#42](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/42).
-- The guest demo at `/` is simulated and creates no orders.
-- Fahad still has to set the staging Supabase Auth Site URL and Redirect URLs so confirmation emails return to the staging callback ([#5](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/5)).
+## Next milestone: one-restaurant private pilot
 
-## Recent work
+One venue and one kitchen queue. The acceptance path is: scan a table QR, submit a server-validated order, see exactly one durable ticket, and recover that ticket after a kitchen reconnect. Use test data until release gates and owner approval are recorded. Payments, the AI waiter, and multi-branch operations are outside this pilot. The [PRD](PRD.md) describes the broader product; the [implementation plan](IMPLEMENTATION.md) describes release gates.
 
-| PR | Date | What |
-| --- | --- | --- |
-| [#36](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/36) | 17 Nov | Docs reconciled with merged evidence |
-| [#32](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/32), [#34](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/34), [#38](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/38), [#40](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/40) | 17 Nov | Browser tests: auth failures, account cap, session expiry and refresh, public pages without Supabase settings |
-| [#29](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/29) | 16 Nov | Staging link and runbook |
-| [#28](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/28), [#27](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/27) | 16 Nov | Real-browser owner auth suite; safe login error messages |
-| [#21](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/21) | 14 Nov | Persistent Supabase migration history and deployment runbook |
-| [#15](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/15) | 13 Nov | Owner login, onboarding, dashboard, creation quotas |
+1. Replace the superseded dependency proposal: [#30](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/30) closed without merging on 3 December 2026. Use [#43](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/43) to track a compatible patch from current `main`; verify the dependency audit and exact-head CI before closing the issue. Open maintenance PRs [#55](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/55), [#56](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/56), [#57](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/57), and [#58](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/58) do not establish that #43 is resolved. The old PR’s CI is not closure evidence.
+2. Reconcile invitations under [#4](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/4), resolve [#42](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/42), then validate staging and operational gates in [#5](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/5).
+3. Build the menu/table and order-to-kitchen path in the [roadmap](ROADMAP.md), then verify retries, reconnect, isolated permissions, and documented manual fallback.
 
-## Open pull requests
+## Verification boundary
 
-| PR | State | Notes |
-| --- | --- | --- |
-| [#26](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/26) | Draft, 44 commits behind `main` | Staff invitation migration and tests (#4). Checks were green when last run |
-| [#41](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/41) | Open, stacked on #26 | Requires explicit membership to revoke an invitation. Two review points open: the "Invitation not found" error reveals whether an invitation exists, and there is no test that a manager cannot revoke a manager invitation |
-| [#30](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/30) | Open, 20 commits behind `main` | Dependabot: Next 15.5.29 to 16.4.6. Its lockfile also clears the four postcss alerts |
+The previous docs revision (`97bd110`) passed [CI](https://github.com/FahadIbrahim93/Htl-ServeAI/actions/runs/47306151531), [database isolation smoke tests](https://github.com/FahadIbrahim93/Htl-ServeAI/actions/runs/47306151413), [local Supabase integration](https://github.com/FahadIbrahim93/Htl-ServeAI/actions/runs/47306151234), [browser E2E on disposable Supabase](https://github.com/FahadIbrahim93/Htl-ServeAI/actions/runs/47306151193), and [public pages without Supabase](https://github.com/FahadIbrahim93/Htl-ServeAI/actions/runs/47306151481). Those results belong to that specific revision and do not validate a hosted environment. Before any pilot, record access-control verification and the QR-to-kitchen acceptance results against the exact hosted revision.
 
-## Checks
-
-- On 18 Nov 2026 `typecheck`, `test` and `build` pass locally on `main`; CI is green.
-- Required by the ruleset: `verify`, `postgres-rls-smoke`. Also run: `supabase-local`, `browser-e2e`, `Public pages without Supabase`.
-- Browser suite: 19 tests plus a 2-test public smoke. Full #17 acceptance is not confirmed.
-
-## Security alerts
-
-Four open Dependabot alerts, all `postcss` in the root lockfile: two high (ids 3 and 4) and two medium (2 and 5). Patched in 8.5.10 to 8.5.23. Merging #30 resolves all four ([#43](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/43)).
-
-## Known gaps
-
-- Staff invitations are not on `main` ([#4](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/4)).
-- No server order API, kitchen display, payments or real AI waiter.
-- No production Supabase project; the account is at the free two-project limit.
-- Required checks do not include `supabase-local` or `browser-e2e`.
-- Vercel Hobby is non-commercial; a pilot needs a paid plan, which is Fahad's decision.
+No current-head deployment, restaurant adoption, or pilot acceptance is established by this documentation.
