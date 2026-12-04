@@ -16,7 +16,7 @@
 
 One venue and one kitchen queue. The acceptance path is: scan a table QR, submit a server-validated order, see exactly one durable ticket, and recover that ticket after a kitchen reconnect. Use test data until release gates and owner approval are recorded. Payments, the AI waiter, and multi-branch operations are outside this pilot. The [PRD](PRD.md) describes the broader product; the [implementation plan](IMPLEMENTATION.md) describes release gates.
 
-1. Refresh dependency [#30](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/30) against current main and review its exact-head results ([#43](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/43)). At review it was 21 commits behind. [Prior hosted CI](https://github.com/FahadIbrahim93/Htl-ServeAI/actions/runs/43779198574) ran on its old head, not current main.
+1. Replace the superseded dependency proposal: [#30](https://github.com/FahadIbrahim93/Htl-ServeAI/pull/30) closed without merging on 3 December 2026. Use [#43](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/43) to track a compatible patch from current `main`; verify the dependency audit and exact-head CI before closing the issue. The old PR’s CI is not closure evidence.
 2. Reconcile invitations under [#4](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/4), resolve [#42](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/42), then validate staging and operational gates in [#5](https://github.com/FahadIbrahim93/Htl-ServeAI/issues/5).
 3. Build the menu/table and order-to-kitchen path in the [roadmap](ROADMAP.md), then verify retries, reconnect, isolated permissions, and documented manual fallback.
 
